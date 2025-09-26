@@ -1,0 +1,23 @@
+
+/* HOTFIX: pastikan grid stabil dan kartu tidak menyempit */
+.catalog-grid { align-items: stretch; }
+.course-card { min-width: 0; }
+.course-desc.expanded { -webkit-line-clamp: unset; overflow: visible; }
+
+.catalog-grid{align-items:stretch}.course-card{min-width:0}
+
+/* Catalog stable grid (view-integrated) */
+.catalog-grid { display:grid; gap:16px; grid-template-columns: repeat(1,minmax(0,1fr)); align-items:stretch; }
+@media (min-width:576px){ .catalog-grid{ grid-template-columns: repeat(2,1fr);} }
+@media (min-width:992px){ .catalog-grid{ grid-template-columns: repeat(3,1fr);} }
+.course-card { display:flex; flex-direction:column; border-radius:12px; overflow:hidden; background:var(--bs-body-bg); box-shadow:0 8px 24px rgba(0,0,0,.06); transition:transform .15s ease, box-shadow .15s ease; height:100%; min-width:0; }
+.course-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.10); }
+.course-thumb{ aspect-ratio:16/9; width:100%; position:relative; overflow:hidden; background:#f3f4f6; }
+.course-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.course-body{ padding:14px 14px 0; display:flex; flex-direction:column; gap:8px; }
+.course-title{ font-weight:700; line-height:1.2; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.course-meta{ color:#6c757d; font-size:.9rem; display:flex; gap:8px; flex-wrap:wrap; }
+.tag{ font-size:.8rem; padding:2px 8px; border-radius:999px; background:#f1f3f5; }
+.course-desc{ color:#495057; font-size:.95rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height: calc(1em * 1.5 * 3); }
+.course-footer{ padding:12px 14px 14px; margin-top:auto; display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.sticky-filters{ position:sticky; top:58px; z-index:10; background:var(--bs-body-bg); padding:8px 12px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,.05); }

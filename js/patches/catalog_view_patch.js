@@ -1,0 +1,2 @@
+// Patch: make filters header sticky if present
+(function(){ function run(){ const el=document.querySelector('#catalog')||document.querySelector('#list'); if(!el) return; const head=el.previousElementSibling; if(head && head.classList.contains('d-flex') && !head.classList.contains('sticky-filters')) head.classList.add('sticky-filters'); } document.addEventListener('DOMContentLoaded', run); window.addEventListener('hashchange', run); })();
